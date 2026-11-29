@@ -23,6 +23,16 @@ def masadan_bildirim_al(masa_no, urun, adet, istek_turu="İçecek Yenileme"):
             print(f"HATA: Yetersiz stok! Kalan {urun}: {menu[urun]['stok']}")
     else:
         print("HATA: Ürün menüde bulunamadı.")
+def altlik_agirlik_kontrol(masa_no, urun, mevcut_gram, kritik_gram=120):
+    print(f"\n[Sensör] Masa {masa_no} | {urun} mevcut ağırlık: {mevcut_gram} g")
+    if mevcut_gram < kritik_gram:
+        print(f"Bildirim tetiklendi: Masa {masa_no} bardağında içecek azaldı/bitti.")
+        masadan_bildirim_al(masa_no, urun, 1, istek_turu="İçecek Yenileme")
+    else:
+        print(f"Durum normal: Masa {masa_no} bardağında yeterli içecek bulunuyor.")
+
+altlik_agirlik_kontrol(4, "Latte", 95)
+altlik_agirlik_kontrol(2, "Americano", 240)
 
 masadan_bildirim_al(4, "Latte", 1, "İçecek Yenileme")
 masadan_bildirim_al(2, "Filtre Kahve", 2, "Yeni Sipariş")
