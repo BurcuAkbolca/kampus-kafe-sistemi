@@ -27,3 +27,12 @@ INSERT INTO Masa_Siparisleri VALUES (102, 2, 1, 2, 'Yeni Siparis');
 
 -- Kritik Stok (5'in altı) Kontrolü
 SELECT urun_adi, stok_miktari FROM Urunler WHERE stok_miktari < 5;
+-- 1. En çok sipariş edilen veya yenilenen içecekleri sıralama (Popülerlik Analizi)
+SELECT urun_id, COUNT(*) AS toplam_islem 
+FROM Siparisler 
+GROUP BY urun_id 
+ORDER BY toplam_islem DESC;
+
+-- 2. Toplam stok değerini hesaplama (Finansal Envanter Analizi)
+SELECT urun_adi, (fiyat * stok_miktari) AS toplam_stok_degeri 
+FROM Urunler;
