@@ -1,11 +1,11 @@
 import pandas as pd
 
-# Masalardan gelen sipariş verileri
+# Masalardan gelen sipariş verileri (veritabani.sql ve uygulama.py ile uyumlu)
 veri = {
     "Masa_No":,
     "Urun": ["Filtre Kahve", "Latte", "Americano", "Latte", "Filtre Kahve", "Latte"],
     "Adet":,
-    "Birim_Fiyat":
+    "Birim_Fiyat": [75, 95, 80, 95, 75, 95]
 }
 
 df = pd.DataFrame(veri)
